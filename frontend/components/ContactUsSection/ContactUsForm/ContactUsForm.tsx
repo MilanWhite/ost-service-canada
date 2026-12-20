@@ -11,6 +11,7 @@ import SuccessBanner from "../../SuccessBanner";
 
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { useTranslation } from "react-i18next";
+import { FEATURE_FLAGS } from "../../../src/config/featureFlags";
 
 const schema = z.object({
     firstName: z
@@ -57,9 +58,9 @@ const getContactLanguageFromSiteLanguage = (
 
 const ContactUsForm = () => {
     const { t, i18n } = useTranslation();
-    const defaultLanguage = getContactLanguageFromSiteLanguage(
-        i18n.resolvedLanguage ?? i18n.language,
-    );
+    const defaultLanguage = FEATURE_FLAGS.multilingual
+        ? getContactLanguageFromSiteLanguage(i18n.resolvedLanguage ?? i18n.language)
+        : "english";
 
     const { sendContactMessage, isContactLoading, contactError } =
         useContactForm();
@@ -244,35 +245,37 @@ const ContactUsForm = () => {
                                 </ErrorText>
                             </div>
                         </div>
-                        <div className="sm:col-span-2">
-                            <label
-                                htmlFor="contact-language"
-                                className="block text-sm/6 font-semibold text-gray-900"
-                            >
-                                {t("ContactPage.form_language_label")}
-                            </label>
-                            <div className="mt-2.5 grid grid-cols-1">
-                                <select
-                                    className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pr-8 pl-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary sm:text-sm/6"
-                                    id="contact-language"
-                                    {...register("language")}
+                        {FEATURE_FLAGS.multilingual && (
+                            <div className="sm:col-span-2">
+                                <label
+                                    htmlFor="contact-language"
+                                    className="block text-sm/6 font-semibold text-gray-900"
                                 >
-                                    <option value="english">
-                                        {t("language_option_english")}
-                                    </option>
-                                    <option value="ukrainian">
-                                        {t("language_option_ukrainian")}
-                                    </option>
-                                    <option value="russian">
-                                        {t("language_option_russian")}
-                                    </option>
-                                </select>
-                                <ChevronDownIcon
-                                    aria-hidden="true"
-                                    className="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4"
-                                />
+                                    {t("ContactPage.form_language_label")}
+                                </label>
+                                <div className="mt-2.5 grid grid-cols-1">
+                                    <select
+                                        className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pr-8 pl-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary sm:text-sm/6"
+                                        id="contact-language"
+                                        {...register("language")}
+                                    >
+                                        <option value="english">
+                                            {t("language_option_english")}
+                                        </option>
+                                        <option value="ukrainian">
+                                            {t("language_option_ukrainian")}
+                                        </option>
+                                        <option value="russian">
+                                            {t("language_option_russian")}
+                                        </option>
+                                    </select>
+                                    <ChevronDownIcon
+                                        aria-hidden="true"
+                                        className="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4"
+                                    />
+                                </div>
                             </div>
-                        </div>
+                        )}
                     </div>
                     <div className="mt-8 flex justify-end">
                         <RoundedButton

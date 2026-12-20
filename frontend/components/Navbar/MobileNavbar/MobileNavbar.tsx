@@ -11,6 +11,7 @@ import LoginWrapper from "../../LoginWrapper";
 import { URLS } from "../../../src/config/navigation";
 
 import LanguageToggle from "../../LanguageToggle";
+import { FEATURE_FLAGS } from "../../../src/config/featureFlags";
 import { useTranslation } from "react-i18next";
 
 interface Props {
@@ -54,7 +55,7 @@ export default function MobileNavbar({ navigation, social_navigation }: Props) {
                 <DialogPanel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
                     <div className="flex items-center justify-between">
                         <Logo height={40} to={URLS.root} />
-                        <LanguageToggle />
+                        {FEATURE_FLAGS.multilingual && <LanguageToggle />}
 
                         <button
                             type="button"

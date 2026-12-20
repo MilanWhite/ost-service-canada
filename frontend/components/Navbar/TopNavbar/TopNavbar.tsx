@@ -4,6 +4,7 @@ import { SocialNavigationItem } from "../Navbar";
 import { useTranslation } from "react-i18next";
 
 import LanguageToggle from "../../LanguageToggle";
+import { FEATURE_FLAGS } from "../../../src/config/featureFlags";
 
 interface Props {
     social_navigation: SocialNavigationItem[];
@@ -15,10 +16,10 @@ export default function TopNavbar({ social_navigation }: Props) {
     return (
         <header className="bg-white">
             <nav
-                aria-label={t("Common.language_navigation")}
+                aria-label={FEATURE_FLAGS.multilingual ? t("Common.language_navigation") : "Quick links"}
                 className="mx-auto flex max-w-7xl items-center justify-between p-1 lg:px-8"
             >
-                <LanguageToggle />
+                {FEATURE_FLAGS.multilingual && <LanguageToggle />}
 
                 {social_navigation.map((item) => {
                     // choose size per icon

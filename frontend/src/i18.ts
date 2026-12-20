@@ -2,6 +2,7 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
+import { FEATURE_FLAGS } from "./config/featureFlags";
 
 const syncDocumentLanguage = (language?: string) => {
     if (typeof document === "undefined") return;
@@ -12,11 +13,14 @@ const syncDocumentLanguage = (language?: string) => {
     document.documentElement.lang = activeLanguage.split("-")[0];
 };
 
-i18n.use(LanguageDetector)
-    .use(initReactI18next)
+// Skip the detector entirely so temporary English mode preserves saved languages.
+if (FEATURE_FLAGS.multilingual) i18n.use(LanguageDetector);
+
+i18n.use(initReactI18next)
     .init(
         {
             debug: false,
+            lng: FEATURE_FLAGS.multilingual ? undefined : "en",
             load: "languageOnly",
             supportedLngs: ["en", "ru", "uk"],
             fallbackLng: "en",

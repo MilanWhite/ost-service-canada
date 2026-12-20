@@ -10,6 +10,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { signOut } from "aws-amplify/auth";
 import { URLS } from "../../../src/config/navigation";
 import LanguageToggle from "../../LanguageToggle";
+import { FEATURE_FLAGS } from "../../../src/config/featureFlags";
 import { useTranslation } from "react-i18next";
 import { clearUsersCache } from "../../../hooks/useGetAllUsers";
 
@@ -37,11 +38,15 @@ const DashboardNavbar = ({
 
     const userControls = (
         <div className="ml-auto flex items-center gap-x-4 lg:pointer-events-auto lg:gap-x-6">
-            <LanguageToggle />
-            <div
-                aria-hidden="true"
-                className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200"
-            />
+            {FEATURE_FLAGS.multilingual && (
+                <>
+                    <LanguageToggle />
+                    <div
+                        aria-hidden="true"
+                        className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200"
+                    />
+                </>
+            )}
 
             {/* Profile dropdown */}
             <Menu as="div" className="relative">

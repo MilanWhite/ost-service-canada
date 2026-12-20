@@ -4,6 +4,7 @@ import { TruckIcon, HomeIcon } from "@heroicons/react/24/outline";
 
 import GenericDashboardWrapper from "../GenericDashboardWrapper";
 import { URLS } from "../../src/config/navigation";
+import { FEATURE_FLAGS } from "../../src/config/featureFlags";
 import { DashboardNavigation } from "../GenericDashboardWrapper/GenericDashboardWrapper";
 import { useAuthenticator } from "@aws-amplify/ui-react";
 import { useTranslation } from "react-i18next";
@@ -57,6 +58,9 @@ const RegularUserDashboardWrapper = ({ children }: Props) => {
     };
 
     useEffect(() => {
+        // A temporary UI language must not overwrite the customer's email preference.
+        if (!FEATURE_FLAGS.multilingual) return;
+
         const language = (i18n.resolvedLanguage ?? i18n.language).split("-")[0];
         if (
             user &&

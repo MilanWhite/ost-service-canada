@@ -1,1 +1,3 @@
-export const FEATURE_FLAGS = {} as const;
+export const FEATURE_FLAGS = {
+    multilingual: false,
+} as const;

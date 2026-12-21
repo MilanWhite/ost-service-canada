@@ -151,7 +151,7 @@ i18n.use(initReactI18next)
 
                         //  Email
                         email_label: "Email",
-                        email_value: "bestiklena1@gmail.com",
+                        email_value: "ostservice.aa.ltd@gmail.com",
 
                         // contact form fields
                         form_first_name: "First name",
@@ -628,7 +628,7 @@ i18n.use(initReactI18next)
 
                         //  Email
                         email_label: "Электронная почта",
-                        email_value: "bestiklena1@gmail.com",
+                        email_value: "ostservice.aa.ltd@gmail.com",
 
                         // contact form fields
                         form_first_name: "Имя",
@@ -1108,7 +1108,7 @@ i18n.use(initReactI18next)
 
                         //  Email
                         email_label: "Електронна пошта",
-                        email_value: "bestiklena1@gmail.com",
+                        email_value: "ostservice.aa.ltd@gmail.com",
 
                         // contact form fields
                         form_first_name: "Ім'я",

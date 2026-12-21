@@ -114,7 +114,7 @@ const ContactUsSection = () => {
                                 </dt>
                                 <dd>
                                     <a
-                                        href="mailto:bestiklena1@gmail.com"
+                                        href={`mailto:${t("ContactPage.email_value")}`}
                                         className="hover:text-gray-900"
                                     >
                                         {t("ContactPage.email_value")}
